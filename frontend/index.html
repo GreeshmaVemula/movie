@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Favourite Movies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1>🎬 Our Favourite Movies</h1>
+    <p>Two people, two lists, one movie night.</p>
+    <div class="names">
+      <input id="name1" class="name-input p1" maxlength="20" />
+      <span class="heart">♥</span>
+      <input id="name2" class="name-input p2" maxlength="20" />
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card form-card">
+      <h2 id="formTitle">Add a movie</h2>
+      <form id="movieForm">
+        <input type="hidden" id="movieId" />
+        <div class="who">
+          <label><input type="radio" name="added_by" value="person1" checked /> <span id="radio1">Person 1</span></label>
+          <label><input type="radio" name="added_by" value="person2" /> <span id="radio2">Person 2</span></label>
+        </div>
+        <input id="title" placeholder="Movie title *" required />
+        <div class="row">
+          <input id="genre" placeholder="Genre" />
+          <input id="year" type="number" placeholder="Year" min="1880" max="2100" />
+        </div>
+        <div class="stars" id="stars">
+          <span data-v="1">★</span><span data-v="2">★</span><span data-v="3">★</span><span data-v="4">★</span><span data-v="5">★</span>
+        </div>
+        <textarea id="notes" rows="2" placeholder="Why do you love it?"></textarea>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="submitBtn">Add movie</button>
+          <button type="button" class="btn ghost hidden" id="cancelBtn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="filters">
+      <button class="chip active" data-filter="">Everyone</button>
+      <button class="chip" data-filter="person1" id="chip1">Person 1</button>
+      <button class="chip" data-filter="person2" id="chip2">Person 2</button>
+    </div>
+
+    <p id="status" class="status"></p>
+    <section id="movieList" class="grid"></section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
